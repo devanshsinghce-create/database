@@ -1,0 +1,343 @@
+# PRACTICAL NO. 2
+
+## TITLE:
+Performing Data Preprocessing Tasks Such as Data Cleaning, Handling Missing Values, and Data Transformation.
+
+## AIM:
+To apply data preprocessing techniques including data cleaning, handling missing values, outlier treatment, and data transformation using Python.
+
+## THEORY:
+
+Data collected from real-world sources is often incomplete, inconsistent, and contains errors. Data preprocessing is an important step in Data Science that converts raw data into a clean and suitable format for analysis and machine learning.
+
+The major data preprocessing techniques are:
+
+**1. Data Cleaning and Handling Missing Values:**
+
+Data cleaning is the process of identifying and correcting errors, inconsistencies, duplicate records, and missing values in a dataset.
+
+Common methods for handling missing values include:
+
+- Deletion: Removing rows or columns containing missing values.
+- Imputation: Replacing missing values with suitable statistical values.
+- Mean Imputation: Replacing missing numerical values with the average.
+- Median Imputation: Replacing missing numerical values with the middle value.
+- Mode Imputation: Replacing missing categorical values with the most frequently occurring value.
+
+**2. Duplicate Removal:**
+
+Duplicate records are repeated entries in a dataset. They can affect the accuracy of data analysis. Pandas provides the `duplicated()` and `drop_duplicates()` functions to identify and remove duplicate records.
+
+**3. Outlier Detection and Treatment:**
+
+Outliers are extreme values that differ significantly from other observations in a dataset. They may affect statistical analysis and machine learning models.
+
+The Interquartile Range (IQR) method is commonly used to detect outliers.
+
+IQR = Q3 - Q1
+
+Where:
+- Q1 = First Quartile (25th percentile)
+- Q3 = Third Quartile (75th percentile)
+
+The lower and upper limits are calculated as:
+
+Lower Limit = Q1 - 1.5 × IQR
+
+Upper Limit = Q3 + 1.5 × IQR
+
+Values outside these limits are considered potential outliers. They can be treated by removing rows or clipping extreme values within the calculated limits.
+
+**4. Data Transformation (Scaling and Normalization):**
+
+Data transformation converts data into a suitable format for analysis and machine learning algorithms.
+
+Two common techniques are:
+
+- Standardization (Z-score Scaling): Transforms data so that it has a mean of 0 and a standard deviation of 1. It is performed using `StandardScaler()`.
+- Normalization (Min-Max Scaling): Scales data into a fixed range, usually between 0 and 1. It is performed using `MinMaxScaler()`.
+
+**5. Categorical Encoding:**
+
+Categorical encoding converts categorical data into numerical values so that machine learning algorithms can process it.
+
+Common techniques include:
+
+- Label Encoding: Assigns a unique integer to each category.
+- One-Hot Encoding: Creates separate binary columns for each category using the `get_dummies()` function in Pandas.
+
+## ALGORITHM:
+
+1. Import the required libraries: Pandas, NumPy, and Scikit-Learn.
+2. Load the Iris dataset using Pandas.
+3. Display the dataset shape, column names, and first five records.
+4. Check for missing values, duplicate records, and data types.
+5. Handle missing numerical values using median imputation.
+6. Handle missing categorical values using mode imputation.
+7. Identify and remove duplicate records.
+8. Detect numerical outliers using the IQR method.
+9. Treat outliers using clipping.
+10. Apply Standardization using StandardScaler.
+11. Apply Normalization using MinMaxScaler.
+12. Perform One-Hot Encoding on categorical columns.
+13. Display the preprocessed dataset.
+
+## PROGRAM / CODE:
+
+### 1. Importing Libraries and Loading the Dataset
+
+```python
+import pandas as pd
+import numpy as np
+
+# Load the Iris dataset
+df = pd.read_csv("iris.csv")
+
+# Clean column names
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+
+# Display dataset information
+print("Shape:", df.shape)
+
+print("Columns:", df.columns.tolist())
+
+print("\nFirst Five Records:")
+print(df.head())
+```
+
+### 2. Scanning for Missing Values and Inconsistencies
+
+```python
+# Check missing values
+print("Missing Values:")
+print(df.isnull().sum())
+
+# Check duplicate records
+print("\nDuplicate Rows:", df.duplicated().sum())
+
+# Display data types
+print("\nData Types:")
+print(df.dtypes)
+```
+
+### 3. Handling Missing Values
+
+```python
+# Identify numerical columns
+num_cols = df.select_dtypes(include=np.number).columns
+
+# Fill missing numerical values using median
+df[num_cols] = df[num_cols].fillna(df[num_cols].median())
+
+# Identify categorical columns
+cat_cols = df.select_dtypes(exclude=np.number).columns
+
+# Fill missing categorical values using mode
+for col in cat_cols:
+    if df[col].isnull().any():
+        mode_value = df[col].mode()
+
+        if not mode_value.empty:
+            df[col] = df[col].fillna(mode_value[0])
+
+# Check missing values after treatment
+print("Missing Values After Imputation:")
+print(df.isnull().sum())
+```
+
+### 4. Removing Duplicate Rows
+
+```python
+# Remove duplicate records
+df = df.drop_duplicates()
+
+# Display updated dataset shape
+print("Shape After Removing Duplicates:", df.shape)
+```
+
+### 5. Detecting and Handling Outliers Using IQR
+
+```python
+# Function to detect outliers using IQR
+def iqr_outlier_mask(series):
+    q1 = series.quantile(0.25)
+    q3 = series.quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower = q1 - 1.5 * iqr
+    upper = q3 + 1.5 * iqr
+
+    return (series < lower) | (series > upper)
+
+
+# Count outliers in each numerical column
+for col in num_cols:
+    mask = iqr_outlier_mask(df[col])
+
+    print(col, ":", mask.sum(), "outliers")
+
+
+# Treat outliers using clipping
+for col in num_cols:
+    q1 = df[col].quantile(0.25)
+    q3 = df[col].quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower = q1 - 1.5 * iqr
+    upper = q3 + 1.5 * iqr
+
+    df[col] = df[col].clip(lower, upper)
+
+print("Outlier Treatment Completed.")
+```
+
+### 6. Data Transformation (Standardization and Normalization)
+
+```python
+from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+# Standardization using StandardScaler
+scaler = StandardScaler()
+
+df["sepal_length_standardized"] = scaler.fit_transform(
+    df[["sepal_length"]]
+)
+
+# Normalization using MinMaxScaler
+minmax = MinMaxScaler()
+
+df["sepal_width_normalized"] = minmax.fit_transform(
+    df[["sepal_width"]]
+)
+
+# Display transformed columns
+print("Data Transformation Result:")
+
+print(df[[
+    "sepal_length",
+    "sepal_length_standardized",
+    "sepal_width",
+    "sepal_width_normalized"
+]].head())
+```
+
+### 7. Encoding Categorical Variables
+
+```python
+# Apply One-Hot Encoding to the species column
+df = pd.get_dummies(
+    df,
+    columns=["species"],
+    dtype=int
+)
+
+# Display the final preprocessed dataset
+print("Final Preprocessed Dataset:")
+print(df.head())
+
+print("\nFinal Dataset Shape:", df.shape)
+```
+
+## OUTPUT:
+
+**1. Dataset Loading:**
+
+```text
+Shape: (150, 5)
+
+Columns:
+['sepal_length', 'sepal_width',
+ 'petal_length', 'petal_width', 'species']
+```
+
+**2. Missing Values and Duplicate Records:**
+
+For the supplied dataset, the expected inspection results are:
+
+```text
+Missing Values:
+
+sepal_length    0
+sepal_width     0
+petal_length    0
+petal_width     0
+species         0
+
+Duplicate Rows: 3
+```
+
+**3. Removing Duplicate Rows:**
+
+```text
+Shape After Removing Duplicates: (147, 5)
+```
+
+**4. Outlier Detection and Treatment:**
+
+```text
+Outliers are detected using the IQR method.
+
+Outlier Treatment Completed.
+```
+
+**5. Data Transformation:**
+
+The output displays the original values along with their standardized and normalized values.
+
+Example:
+
+```text
+   sepal_length  sepal_length_standardized
+0           5.1                 (value)
+1           4.9                 (value)
+2           4.7                 (value)
+3           4.6                 (value)
+4           5.0                 (value)
+```
+
+**6. One-Hot Encoding:**
+
+The categorical species column is converted into separate binary columns:
+
+```text
+species_setosa
+species_versicolor
+species_virginica
+```
+
+The final dataset contains numerical columns and encoded categorical features.
+
+## CONCLUSION:
+
+Successfully performed data preprocessing operations on the Iris dataset using Python. Identified and handled missing values, removed duplicate records, detected and treated outliers using the IQR method, applied standardization and normalization, and converted categorical variables into numerical form using One-Hot Encoding.
+
+## VIVA-VOCE QUESTIONS AND ANSWERS:
+
+**1. Explain the difference between fit(), transform(), and fit_transform() in Scikit-Learn.**
+
+Answer:
+- `fit()`: Learns the required parameters from the data.
+- `transform()`: Applies the learned parameters to transform the data.
+- `fit_transform()`: Performs both fitting and transformation in a single operation.
+
+**2. Under what circumstances would you choose dropping missing values over imputation?**
+
+Answer: Dropping missing values is preferred when only a very small number of records contain missing data and removing them does not significantly affect the dataset.
+
+**3. What is the difference between Normalization (Min-Max) and Standardization (Z-score)?**
+
+Answer: Normalization scales data into a fixed range, usually 0 to 1, whereas Standardization transforms data to have a mean of 0 and a standard deviation of 1.
+
+**4. Why is One-Hot Encoding generally preferred over Label Encoding for nominal data?**
+
+Answer: One-Hot Encoding creates separate binary columns for each category and avoids introducing an artificial numerical order between categories.
+
+**5. Name two functions in Pandas used to detect missing values.**
+
+Answer:
+- `isnull()`
+- `isna()`
+
+Both functions are used to identify missing values in a dataset.

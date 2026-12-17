@@ -1,0 +1,297 @@
+# PRACTICAL NO. 5
+
+## TITLE:
+Measuring Central Tendency and Variance and Analyzing Data in Terms of Normal Distribution and Binomial Distribution.
+
+## AIM:
+To compute measures of central tendency and variance, and analyze data distributions using Normal and Binomial probability distributions with Python.
+
+## THEORY:
+
+Statistical Data Analysis is an important part of Data Science that involves collecting, organizing, analyzing, and interpreting data to draw meaningful conclusions.
+
+Measures of central tendency and dispersion help understand the characteristics of a dataset, while probability distributions describe the behavior and likelihood of different outcomes.
+
+**1. Measures of Central Tendency:**
+
+Measures of central tendency describe the central or typical value of a dataset.
+
+The three main measures are:
+
+- Mean: The average of all observations, calculated by dividing the sum of values by the total number of observations.
+- Median: The middle value when the data is arranged in ascending or descending order.
+- Mode: The value that occurs most frequently in a dataset.
+
+**2. Variance and Standard Deviation:**
+
+Variance measures how far the data values are spread from the mean.
+
+There are two types of variance:
+
+- Population Variance: Calculated by dividing the sum of squared deviations by the total number of population observations (N).
+- Sample Variance: Calculated by dividing the sum of squared deviations by (n-1).
+
+Bessel's correction is applied when calculating sample variance to obtain an unbiased estimator of population variance.
+
+Standard Deviation is the square root of variance and indicates the spread of data around the mean.
+
+**3. Normal Distribution:**
+
+Normal Distribution is a continuous probability distribution characterized by a symmetric, bell-shaped curve.
+
+Its important properties are:
+
+- Mean, Median, and Mode are equal.
+- The distribution is symmetric around the mean.
+- Most observations are concentrated around the mean.
+
+The Normal Distribution follows the Empirical Rule (68-95-99.7 Rule):
+
+- Approximately 68% of data falls within one standard deviation of the mean.
+- Approximately 95% of data falls within two standard deviations of the mean.
+- Approximately 99.7% of data falls within three standard deviations of the mean.
+
+**4. Binomial Distribution:**
+
+Binomial Distribution is a discrete probability distribution that represents the number of successes in a fixed number of independent trials.
+
+Its main conditions are:
+
+- The number of trials must be fixed.
+- Each trial has only two possible outcomes: success or failure.
+- The probability of success remains constant.
+- All trials must be independent.
+
+The probability of exactly k successes in n trials is calculated using the formula:
+
+P(X = k) = C(n, k) × p^k × (1-p)^(n-k)
+
+Where:
+
+- n = Total number of trials.
+- k = Number of successful outcomes.
+- p = Probability of success.
+- (1-p) = Probability of failure.
+- C(n, k) = Binomial coefficient.
+
+Python provides libraries such as NumPy, Pandas, SciPy, and Matplotlib to perform statistical calculations and visualize probability distributions.
+
+## ALGORITHM:
+
+1. Import the required libraries: Pandas, NumPy, Matplotlib, and SciPy.
+2. Load the Iris dataset using Pandas.
+3. Display the dataset shape, column names, and first five records.
+4. Select the sepal_length column for statistical analysis.
+5. Calculate the mean, median, and mode.
+6. Calculate the sample variance, standard deviation, and range.
+7. Fit a Normal Distribution using the calculated mean and standard deviation.
+8. Plot a histogram and the Normal Distribution curve.
+9. Define the number of trials and probability of success for the Binomial Distribution.
+10. Calculate the probability of different numbers of successes.
+11. Plot the Binomial Distribution using a bar graph.
+12. Calculate the probability of exactly five successes.
+13. Display all statistical results and graphs.
+
+## PROGRAM / CODE:
+
+### 1. Importing Libraries and Loading the Dataset
+
+```python
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from scipy.stats import norm, binom
+
+# Load the Iris dataset
+df = pd.read_csv("iris.csv")
+
+# Standardize column names
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+
+# Display dataset information
+print("Shape:", df.shape)
+
+print("Columns:", df.columns.tolist())
+
+print("\nFirst Five Records:")
+print(df.head())
+```
+
+### 2. Measures of Central Tendency
+
+```python
+# Select the sepal_length column
+x = df["sepal_length"]
+
+# Calculate central tendency
+print("Mean:", x.mean())
+
+print("Median:", x.median())
+
+print("Mode:", x.mode().tolist()[0])
+```
+
+### 3. Variance and Standard Deviation
+
+```python
+# Calculate sample variance
+print("Variance:", x.var())
+
+# Calculate sample standard deviation
+print("Standard Deviation:", x.std())
+
+# Calculate range
+print("Range:", x.max() - x.min())
+```
+
+### 4. Normal Distribution Analysis
+
+```python
+# Calculate mean and standard deviation
+mu = x.mean()
+sigma = x.std()
+
+# Create histogram
+plt.figure(figsize=(8, 5))
+
+plt.hist(
+    x,
+    bins=10,
+    density=True,
+    alpha=0.6,
+    edgecolor="black"
+)
+
+# Generate points for Normal Distribution curve
+points = np.linspace(x.min(), x.max(), 200)
+
+# Calculate Normal Distribution probability density
+plt.plot(
+    points,
+    norm.pdf(points, mu, sigma),
+    linewidth=2
+)
+
+# Add graph labels and title
+plt.title("Normal Distribution Fit - Sepal Length")
+
+plt.xlabel("Sepal Length")
+
+plt.ylabel("Density")
+
+plt.show()
+```
+
+### 5. Binomial Distribution Analysis
+
+```python
+# Define number of trials and probability of success
+n = 10
+p = 0.5
+
+# Generate possible numbers of successes
+k = np.arange(0, n + 1)
+
+# Calculate Binomial probabilities
+probabilities = binom.pmf(k, n, p)
+
+# Plot Binomial Distribution
+plt.figure(figsize=(8, 5))
+
+plt.bar(k, probabilities, edgecolor="black")
+
+plt.title("Binomial Distribution")
+
+plt.xlabel("Number of Successes")
+
+plt.ylabel("Probability")
+
+plt.xticks(k)
+
+plt.show()
+
+# Calculate probability of exactly 5 successes
+print("P(X = 5):", binom.pmf(5, n, p))
+```
+
+## OUTPUT:
+
+**1. Dataset Loading:**
+
+```text
+Shape: (150, 5)
+
+Columns:
+['sepal_length', 'sepal_width',
+ 'petal_length', 'petal_width', 'species']
+```
+
+**2. Measures of Central Tendency:**
+
+```text
+Mean: 5.843333333333334
+
+Median: 5.8
+
+Mode: 5.0
+```
+
+**3. Variance and Standard Deviation:**
+
+```text
+Variance: 0.6856935123042587
+
+Standard Deviation: 0.8280661279778629
+
+Range: 3.6000000000000005
+```
+
+**4. Normal Distribution:**
+
+The histogram and fitted Normal Distribution curve are displayed.
+
+The graph represents the distribution of sepal length values, with the mean approximately 5.84 and standard deviation approximately 0.83.
+
+**5. Binomial Distribution:**
+
+The bar graph displays the probability of obtaining different numbers of successes in 10 independent trials, with a success probability of 0.5.
+
+```text
+P(X = 5): 0.24609375000000003
+```
+
+## CONCLUSION:
+
+Successfully calculated measures of central tendency, including mean, median, and mode, along with variance, standard deviation, and range using the Iris dataset. Also analyzed and visualized Normal and Binomial probability distributions using SciPy and Matplotlib.
+
+## VIVA-VOCE QUESTIONS AND ANSWERS:
+
+**1. Why is Bessel's correction applied by dividing by n-1 instead of n when calculating the variance of a sample?**
+
+Answer: Bessel's correction is used to reduce the bias in estimating population variance from a sample. Dividing by (n-1) instead of n provides an unbiased estimator of population variance.
+
+**2. State the Empirical Rule for a Normal Distribution.**
+
+Answer: The Empirical Rule states that approximately:
+- 68% of observations lie within one standard deviation of the mean.
+- 95% lie within two standard deviations.
+- 99.7% lie within three standard deviations.
+
+**3. What are the two key properties of a good statistical estimator?**
+
+Answer:
+- Unbiasedness: The expected value of the estimator equals the true population parameter.
+- Consistency: The estimator approaches the true population parameter as the sample size increases.
+
+**4. What specific conditions must the outcomes of each trial meet to apply a Binomial Distribution?**
+
+Answer:
+- There must be a fixed number of trials.
+- Each trial must have two possible outcomes: success or failure.
+- The probability of success must remain constant.
+- All trials must be independent.
+
+**5. Explain the difference between population variance and sample variance.**
+
+Answer: Population variance is calculated using all observations in a population and divides the sum of squared deviations by N. Sample variance is calculated using sample observations and divides the sum of squared deviations by (n-1) to apply Bessel's correction.

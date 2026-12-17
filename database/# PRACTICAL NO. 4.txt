@@ -1,0 +1,284 @@
+# PRACTICAL NO. 4
+
+## TITLE:
+Exploring the Dataset Using Descriptive Statistics to Gain Insights into Data Distribution and Identify Patterns.
+
+## AIM:
+To utilize descriptive statistics for Exploratory Data Analysis (EDA), understand data distribution, calculate statistical measures, and identify patterns in the dataset using Python.
+
+## THEORY:
+
+Exploratory Data Analysis (EDA) is the process of analyzing and understanding datasets by summarizing their main characteristics using statistical methods and data visualization techniques.
+
+Descriptive statistics form an important part of EDA because they help understand the distribution, central tendency, variability, and patterns present in a dataset.
+
+The major concepts of descriptive statistics are:
+
+**1. Measures of Frequency and Dispersion:**
+
+These measures help understand how frequently values occur and how widely they are spread across a dataset.
+
+- Frequency: The number of times a particular value or category occurs.
+- Variance: Measures how far the data values are spread from the mean.
+- Standard Deviation: Measures the average spread of data values around the mean.
+- Range: The difference between the maximum and minimum values.
+
+**2. Measures of Central Tendency:**
+
+These measures describe the center of a dataset.
+
+- Mean: The average of all observations.
+- Median: The middle value when data is arranged in order.
+- Mode: The most frequently occurring value.
+
+**3. Five-Number Summary:**
+
+The five-number summary provides important information about the distribution of a dataset.
+
+It consists of:
+
+- Minimum: The smallest value.
+- First Quartile (Q1): The 25th percentile.
+- Median (Q2): The 50th percentile.
+- Third Quartile (Q3): The 75th percentile.
+- Maximum: The largest value.
+
+It is useful for understanding data distribution and detecting potential outliers.
+
+**4. Shape of Distribution:**
+
+The shape of a distribution can be understood using skewness and kurtosis.
+
+- Skewness: Measures the asymmetry of a data distribution.
+  - Positive Skewness: Indicates a longer tail on the right side of the distribution. Generally, the mean is greater than the median.
+  - Negative Skewness: Indicates a longer tail on the left side of the distribution. Generally, the mean is less than the median.
+  - Zero Skewness: Indicates an approximately symmetric distribution.
+
+- Kurtosis: Measures the heaviness of the tails of a distribution relative to a normal distribution.
+  - Positive Kurtosis: Indicates heavier tails and a greater tendency for extreme values.
+  - Negative Kurtosis: Indicates lighter tails.
+  - Zero Kurtosis: Indicates kurtosis similar to a normal distribution.
+
+**5. Grouped Descriptive Statistics:**
+
+Grouped descriptive statistics are used to summarize data based on categories. For example, in the Iris dataset, measurements can be grouped according to species to compare their average values, minimums, maximums, and standard deviations.
+
+Pandas provides functions such as `describe()`, `mean()`, `median()`, `std()`, `var()`, `skew()`, and `kurt()` to perform descriptive statistical analysis.
+
+## ALGORITHM:
+
+1. Import the Pandas and NumPy libraries.
+2. Load the Iris dataset using Pandas.
+3. Display the dataset shape, column names, and first five records.
+4. Calculate descriptive statistics using the `describe()` function.
+5. Calculate the median of all numerical columns.
+6. Calculate the five-number summary of numerical columns.
+7. Calculate skewness and kurtosis to understand the shape of the distribution.
+8. Group the dataset according to species.
+9. Calculate grouped descriptive statistics for numerical features.
+10. Count the frequency of each species using `value_counts()`.
+11. Analyze the results to identify patterns and differences in the dataset.
+
+## PROGRAM / CODE:
+
+### 1. Importing Libraries and Loading the Dataset
+
+```python
+import pandas as pd
+import numpy as np
+
+# Load the Iris dataset
+df = pd.read_csv("iris.csv")
+
+# Standardize column names
+df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+
+# Display dataset information
+print("Shape:", df.shape)
+
+print("Columns:", df.columns.tolist())
+
+print("\nFirst Five Records:")
+print(df.head())
+```
+
+### 2. Basic Descriptive Statistics
+
+```python
+# Display descriptive statistics
+print("\nDescriptive Statistics:")
+
+print(df.describe())
+
+# Calculate median of numerical columns
+print("\nMedian:")
+
+print(df.select_dtypes(include=np.number).median())
+```
+
+### 3. Five-Number Summary
+
+```python
+# Select numerical columns
+numeric_df = df.select_dtypes(include=np.number)
+
+# Calculate five-number summary
+five_number = numeric_df.agg(
+    ["min", lambda x: x.quantile(0.25),
+     "median", lambda x: x.quantile(0.75), "max"]
+)
+
+# Rename rows
+five_number.index = [
+    "Minimum",
+    "Q1 (25%)",
+    "Median (50%)",
+    "Q3 (75%)",
+    "Maximum"
+]
+
+print("\nFive-Number Summary:")
+print(five_number)
+```
+
+### 4. Identifying Distribution Patterns Using Skewness and Kurtosis
+
+```python
+# Calculate skewness
+print("\nSkewness:")
+print(numeric_df.skew())
+
+# Calculate kurtosis
+print("\nKurtosis:")
+print(numeric_df.kurt())
+```
+
+### 5. Grouped Descriptive Statistics
+
+```python
+# Group numerical data according to species
+grouped_stats = df.groupby("species")[
+    ["sepal_length", "sepal_width",
+     "petal_length", "petal_width"]
+].describe()
+
+# Display grouped statistics
+print("\nGrouped Descriptive Statistics:")
+print(grouped_stats)
+```
+
+### 6. Species Frequency Count
+
+```python
+# Count the number of observations in each species
+print("\nSpecies Counts:")
+
+print(df["species"].value_counts())
+```
+
+## OUTPUT:
+
+**1. Dataset Loading:**
+
+```text
+Shape: (150, 5)
+
+Columns:
+['sepal_length', 'sepal_width',
+ 'petal_length', 'petal_width', 'species']
+```
+
+**2. Descriptive Statistics:**
+
+```text
+       sepal_length  sepal_width  petal_length  petal_width
+count    150.000000   150.000000    150.000000   150.000000
+mean       5.843333     3.054000      3.758667     1.198667
+std        0.828066     0.433594      1.764420     0.763161
+min        4.300000     2.000000      1.000000     0.100000
+25%        5.100000     2.800000      1.600000     0.300000
+50%        5.800000     3.000000      4.350000     1.300000
+75%        6.400000     3.300000      5.100000     1.800000
+max        7.900000     4.400000      6.900000     2.500000
+```
+
+**3. Median:**
+
+```text
+sepal_length    5.80
+sepal_width     3.00
+petal_length    4.35
+petal_width     1.30
+```
+
+**4. Five-Number Summary:**
+
+The output displays the minimum, first quartile, median, third quartile, and maximum values for all numerical columns.
+
+**5. Skewness and Kurtosis:**
+
+```text
+Skewness:
+sepal_length    0.314911
+sepal_width     0.334053
+petal_length   -0.274884
+petal_width    -0.104997
+
+Kurtosis:
+sepal_length   -0.552064
+sepal_width     0.290781
+petal_length   -1.401921
+petal_width    -1.339754
+```
+
+**6. Grouped Descriptive Statistics:**
+
+The grouped statistics display count, mean, standard deviation, minimum, quartiles, and maximum values for each Iris species.
+
+The dataset contains three groups:
+
+- Setosa
+- Versicolor
+- Virginica
+
+**7. Species Frequency Count:**
+
+```text
+species
+setosa        50
+versicolor    50
+virginica     50
+
+Name: count, dtype: int64
+```
+
+## CONCLUSION:
+
+Successfully performed Exploratory Data Analysis (EDA) on the Iris dataset using Pandas and NumPy. Calculated descriptive statistics, median, five-number summary, skewness, and kurtosis. Also performed grouped statistical analysis and frequency counting to understand data distribution and identify patterns among different Iris species.
+
+## VIVA-VOCE QUESTIONS AND ANSWERS:
+
+**1. What exactly does the describe() function in Pandas return for a numerical column?**
+
+Answer: The `describe()` function returns important statistical information such as count, mean, standard deviation, minimum, maximum, and quartile values (25%, 50%, and 75%).
+
+**2. Define Skewness. What does a positive skew signify regarding the mean and median?**
+
+Answer: Skewness measures the asymmetry of a data distribution. Positive skew indicates a longer right tail, and generally, the mean is greater than the median.
+
+**3. Define Kurtosis and explain its significance in financial or risk data.**
+
+Answer: Kurtosis measures the heaviness of the tails of a distribution. In financial data, high positive kurtosis indicates a greater tendency for extreme values, which may represent unexpected gains or losses.
+
+**4. What components make up the five-number summary?**
+
+Answer:
+1. Minimum
+2. First Quartile (Q1)
+3. Median (Q2)
+4. Third Quartile (Q3)
+5. Maximum
+
+**5. How are quartiles useful in identifying statistical outliers?**
+
+Answer: Quartiles divide the dataset into four equal parts. Using Q1 and Q3, the Interquartile Range (IQR) is calculated. Values below Q1 - 1.5 × IQR or above Q3 + 1.5 × IQR are considered potential outliers.

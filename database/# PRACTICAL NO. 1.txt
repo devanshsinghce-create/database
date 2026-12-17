@@ -1,0 +1,229 @@
+# PRACTICAL NO. 1
+
+## TITLE:
+Handling Tabular Datasets and Performing Basic Numerical Computations and Feature Engineering.
+
+## AIM:
+To learn how to load tabular datasets, perform basic feature engineering, calculate numerical statistics such as mean, median, minimum, maximum, and range, and create multidimensional arrays using Python.
+
+## THEORY:
+
+Data Science heavily relies on the ability to manipulate, analyze, and extract useful information from tabular data. Tabular data refers to data organized in a table format consisting of rows (observations) and columns (variables or features).
+
+Python provides powerful libraries such as Pandas and NumPy to perform data manipulation, numerical computations, and array operations.
+
+**1. Pandas:**
+
+Pandas is a Python library used for data manipulation and analysis. It provides a DataFrame object that stores data in tabular form. It allows users to load datasets from different file formats such as CSV and Excel. It also provides functions for filtering, sorting, indexing, and analyzing data.
+
+**2. NumPy (Numerical Python):**
+
+NumPy is a Python library used for numerical and scientific computing. It supports large multidimensional arrays and matrices. It also provides mathematical functions for performing operations efficiently. NumPy arrays are generally more memory-efficient and faster than standard Python lists for numerical operations.
+
+**3. Numerical Computations:**
+
+Numerical computations help summarize and understand datasets.
+
+- Mean: The average of all values in a dataset.
+- Median: The middle value when the data is arranged in ascending or descending order.
+- Minimum: The smallest value in a dataset.
+- Maximum: The largest value in a dataset.
+- Range: The difference between the maximum and minimum values.
+
+**4. Feature Engineering:**
+
+Feature Engineering is the process of creating new features from existing data to improve data analysis and machine learning performance.
+
+For example, multiplying sepal length and sepal width in the Iris dataset creates a new feature called SepalArea.
+
+## ALGORITHM:
+
+1. Import the Pandas and NumPy libraries.
+2. Load the Iris dataset using Pandas.
+3. Display the dataset's shape, column names, and first five records.
+4. Inspect the dataset for missing values and display descriptive statistics.
+5. Calculate the mean, median, minimum, maximum, and range of a numerical column.
+6. Perform feature engineering by creating a new column called SepalArea.
+7. Create a two-dimensional NumPy array.
+8. Display the array, its shape, dimensions, mean, median, and range.
+9. Display the results.
+
+## PROGRAM / CODE:
+
+### 1. Importing Libraries and Loading the Dataset
+
+```python
+import pandas as pd
+import numpy as np
+
+# Load the Iris dataset
+df = pd.read_csv("iris.csv")
+
+# Remove extra spaces from column names
+df.columns = df.columns.str.strip()
+
+# Display dataset information
+print("Shape:", df.shape)
+
+print("Columns:", df.columns.tolist())
+
+print("\nFirst five records:")
+print(df.head())
+```
+
+### 2. Basic Inspection of Dataset
+
+```python
+# Display dataset information
+print("\nDataset Information:")
+print(df.info())
+
+# Check for missing values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Display descriptive statistics
+print("\nDescriptive Statistics:")
+print(df.describe())
+```
+
+### 3. Basic Numerical Computations
+
+```python
+# Select a numerical column
+numeric_col = "sepal_length"
+
+# Calculate numerical statistics
+print("Mean:", df[numeric_col].mean())
+
+print("Median:", df[numeric_col].median())
+
+print("Minimum:", df[numeric_col].min())
+
+print("Maximum:", df[numeric_col].max())
+
+print("Range:", df[numeric_col].max() - df[numeric_col].min())
+```
+
+### 4. Feature Engineering
+
+```python
+# Create a new feature called SepalArea
+df["SepalArea"] = df["sepal_length"] * df["sepal_width"]
+
+# Display the original columns and the new feature
+print("\nFeature Engineering Result:")
+print(df[["sepal_length", "sepal_width", "SepalArea"]].head())
+```
+
+### 5. Creation of Multidimensional Arrays Using NumPy
+
+```python
+# Create a two-dimensional NumPy array
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+# Display the array
+print("\nNumPy Array:")
+print(arr)
+
+# Display array properties
+print("Shape:", arr.shape)
+
+print("Dimensions:", arr.ndim)
+
+# Perform numerical computations
+print("Mean:", np.mean(arr))
+
+print("Median:", np.median(arr))
+
+print("Range:", np.max(arr) - np.min(arr))
+```
+
+## OUTPUT:
+
+**1. Dataset Loading:**
+
+```text
+Shape: (150, 5)
+
+Columns: ['sepal_length', 'sepal_width',
+          'petal_length', 'petal_width', 'species']
+```
+
+First five records:
+
+```text
+   sepal_length  sepal_width  petal_length  petal_width  species
+0           5.1          3.5           1.4          0.2  setosa
+1           4.9          3.0           1.4          0.2  setosa
+2           4.7          3.2           1.3          0.2  setosa
+3           4.6          3.1           1.5          0.2  setosa
+4           5.0          3.6           1.4          0.2  setosa
+```
+
+**2. Basic Numerical Computations:**
+
+```text
+Mean: 5.843333333333334
+Median: 5.8
+Minimum: 4.3
+Maximum: 7.9
+Range: 3.6000000000000005
+```
+
+**3. Feature Engineering:**
+
+```text
+   sepal_length  sepal_width  SepalArea
+0           5.1          3.5      17.85
+1           4.9          3.0      14.70
+2           4.7          3.2      15.04
+3           4.6          3.1      14.26
+4           5.0          3.6      18.00
+```
+
+**4. Creation of Multidimensional Arrays:**
+
+```text
+NumPy Array:
+
+[[1 2 3]
+ [4 5 6]
+ [7 8 9]]
+
+Shape: (3, 3)
+Dimensions: 2
+Mean: 5.0
+Median: 5.0
+Range: 8
+```
+
+## CONCLUSION:
+
+Successfully loaded and inspected the Iris tabular dataset using Pandas, performed basic numerical computations such as mean, median, minimum, maximum, and range, created a new feature using feature engineering, and generated a two-dimensional NumPy array to perform numerical operations.
+
+## VIVA-VOCE QUESTIONS AND ANSWERS:
+
+**1. What is the fundamental difference between a Pandas Series and a Pandas DataFrame?**
+
+Answer: A Pandas Series is a one-dimensional labeled array, whereas a DataFrame is a two-dimensional tabular data structure consisting of rows and columns.
+
+**2. Why are NumPy arrays preferred over standard Python lists for large-scale numerical computations?**
+
+Answer: NumPy arrays are generally faster, more memory-efficient, and support vectorized mathematical operations.
+
+**3. Define Feature Engineering and provide one real-world example.**
+
+Answer: Feature Engineering is the process of creating new features from existing data to improve machine learning performance. For example, calculating the total price by multiplying the quantity of products by their unit price.
+
+**4. How does the median provide a better measure of central tendency than the mean in the presence of outliers?**
+
+Answer: The median is less affected by extremely high or low values (outliers), whereas the mean can change significantly due to them.
+
+**5. What function is used to create a 2-dimensional array in NumPy?**
+
+Answer: The `np.array()` function is used to create a NumPy array. A two-dimensional array can be created by passing a nested list to this function.
